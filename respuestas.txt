@@ -1,0 +1,7 @@
+1. ¿Por qué el host de la base de datos es db y no localhost?
+
+Porque db es el nombre del servicio MySQL dentro de la red de Docker. Los contenedores se comunican utilizando el nombre del servicio. Localhost haría referencia al propio contenedor PHP.
+
+2. ¿Qué pasa con los datos si ejecutas docker compose down y después docker compose up -d? ¿Y si utilizas docker compose down -v?
+
+Con docker compose down, los contenedores se eliminan, pero los datos de MySQL se conservan en el volumen db_data. Con docker compose down -v, también se elimina el volumen y se pierden los datos de la base de datos.
